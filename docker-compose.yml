@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  app:
+    build: .
+    image: currency-converter-nestjs:latest
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=production
+      - OXR_APP_ID=${OXR_APP_ID}
+      - CACHE_TTL_SECONDS=${CACHE_TTL_SECONDS:-600}
+      - PORT=${PORT:-3000}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s

@@ -1,0 +1,2 @@
+# Remove or comment out this line to include test files in Docker build
+# src/**/*.spec.ts
